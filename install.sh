@@ -59,6 +59,7 @@ install_deps(){
   "${APT[@]}" install -y -qq ca-certificates curl unzip iproute2 qemu-system-x86 qemu-utils cloud-image-utils genisoimage >/dev/null 2>&1 \
     || { dpkg --configure -a >/dev/null 2>&1 || true; "${APT[@]}" -f install -y -qq >/dev/null 2>&1 || true; "${APT[@]}" install -y -qq qemu-system-x86 qemu-utils >/dev/null 2>&1 || warn 'Some qemu packages could not be installed.'; }
   "${APT[@]}" install -y -qq lxc lxc-templates lxcfs >/dev/null 2>&1 || warn 'LXC could not be installed; KVM still works.'
+  systemctl enable --now lxcfs >/dev/null 2>&1 || warn 'lxcfs did not start; LXC RAM limits will not show inside containers.'
   local major=0
   command -v node >/dev/null 2>&1 && major="$(node -p 'process.versions.node.split(".")[0]' 2>/dev/null || echo 0)"
   if (( major < 18 )); then
